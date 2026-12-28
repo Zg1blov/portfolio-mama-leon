@@ -169,7 +169,7 @@ function renderRooms(){
     if(filtered && guests>1 && room.capacity===1) return;
     const btn=document.createElement('button');
     btn.className='card';
-    btn.innerHTML=`<span><img loading="lazy" src="assets/${room.img}.webp" alt=""></span><h3>${room.name}</h3>
+    btn.innerHTML=`<span><img loading="lazy" src="./${room.img}.webp" alt=""></span><h3>${room.name}</h3>
       <span class="meta">${guestsLabel(room.capacity)} · ${room.bed}</span>
       <span class="cost"><span><b>${price(filtered?room.rate*nights()*Math.ceil(guests/room.capacity):room.rate)}</b> ${filtered?'за '+duration():'/ сутки'}</span><em>Подробнее</em></span>`;
     btn.onclick=()=>showRoom(room);
@@ -188,7 +188,7 @@ function showRoom(room){
   const quantity=Math.ceil(party/room.capacity);
   const stay=formatDate(arrival)+' — '+formatDate(departure);
   const message=`Здравствуйте! Подскажите, пожалуйста, есть ли свободные номера категории «${room.name}» на даты ${stay}? Нас интересует размещение на ${duration()} (гостей — ${party}, номеров — ${quantity}). Какая будет стоимость и как подтвердить бронирование?`;
-  $('#detail').innerHTML=`<img src="assets/${room.img}.webp" alt="${room.name}">
+  $('#detail').innerHTML=`<img src="./${room.img}.webp" alt="${room.name}">
     <div class="room-info"><h2 id="roomname">${room.name}</h2>
     <p>${room.info}</p><p class="meta">Завтрак, Wi-Fi, телевизор, сейф, фен и халаты.</p>
     <div class="estimate">${stay}<br>${guestsLabel(party)} · ${roomsLabel(quantity)} · ${duration()}
@@ -212,13 +212,13 @@ let photo=0;
 function showPhoto(n){
   photo=(n+photos.length)%photos.length;
   const [file,name]=photos[photo];
-  $('#lightbox img').src='assets/'+file+'.webp';
+  $('#lightbox img').src='./'+file+'.webp';
   $('#lightbox img').alt=name;
   $('figcaption').textContent=name+' · '+(photo+1)+' из '+photos.length;
 }
 photos.forEach(([file,name],i)=>{
   const b=document.createElement('button');
-  b.innerHTML=`<img loading="lazy" src="assets/${file}.webp" alt="${name}">`;
+  b.innerHTML=`<img loading="lazy" src="./${file}.webp" alt="${name}">`;
   b.onclick=()=>{showPhoto(i);lightbox.showModal()};
   $('.photos').append(b);
 });

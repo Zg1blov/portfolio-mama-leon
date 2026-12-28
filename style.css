@@ -1,6 +1,6 @@
-@font-face{font-family:Manrope;src:url(assets/manrope-latin.woff2);font-weight:200 800;font-display:swap}
-@font-face{font-family:Manrope;src:url(assets/manrope-cyrillic.woff2);font-weight:200 800;font-display:swap;unicode-range:U+400-45F,U+2116}
-@font-face{font-family:Cormorant;src:url(assets/serif.woff2);font-weight:300 700;font-display:swap;unicode-range:U+400-45F}
+@font-face{font-family:Manrope;src:url(./manrope-latin.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(./manrope-cyrillic.woff2);font-weight:200 800;font-display:swap;unicode-range:U+400-45F,U+2116}
+@font-face{font-family:Cormorant;src:url(./serif.woff2);font-weight:300 700;font-display:swap;unicode-range:U+400-45F}
 :root{--ink:#302520;--wine:#772f36;--deep:#562027;--gold:#e7c393;--bronze:#a16c39;--paper:#fcfaf6;--line:#e4ddd4;--serif:Cormorant,Georgia,serif;--gap:clamp(72px,7vw,118px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:32px}
